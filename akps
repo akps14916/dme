@@ -1,0 +1,59 @@
+# Distributed Mutual Exclusion (Ricart-Agrawala Simulation)
+
+processes = [1, 2, 3]
+requesting = {1: False, 2: False, 3: False}
+
+def request_cs(pid):
+    print(f"\nP{pid} requests Critical Section")
+    requesting[pid] = True
+
+    # send request to others
+    for p in processes:
+        if p != pid:
+            print(f"P{pid} → P{p} : REQUEST")
+
+    # receive replies
+    for p in processes:
+        if p != pid:
+            print(f"P{p} → P{pid} : REPLY")
+
+    print(f"P{pid} ENTERS Critical Section")
+    print(f"P{pid} EXITS Critical Section")
+
+    requesting[pid] = False
+
+
+# simulation
+request_cs(1)
+request_cs(2)
+request_cs(3)
+
+
+
+
+
+Definition
+Distributed Mutual Exclusion ensures that only one process at a time can access a shared resource in a distributed system.
+
+Concept
+Processes coordinate using messages or logical ordering to ensure exclusive access to the critical section.
+
+Working
+
+A process requests access to the critical section
+Requests are placed in a queue
+Only one process is allowed to enter at a time
+After execution, the process releases the resource
+Next process in queue gets access
+
+Advantages
+Ensures mutual exclusion
+Prevents race conditions
+Maintains fairness
+
+Disadvantages
+Message overhead
+Possible delay due to waiting
+
+Key Point
+Only one process can execute the critical section at a time, ensuring safe resource sharing.
